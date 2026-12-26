@@ -10,10 +10,11 @@ No framework, no backend, no runtime dependencies. Node.js 20+.
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | `build-data` (raw → `data/lists/*.json`), `build-pages` (→ `dist/`), then `build-zip` (→ `dist.zip`, ready to upload to Cloudflare Pages; needs the `zip` command). Works offline. |
+| `npm run build` | `build-data` (raw → `data/lists/*.json`), `build-pages` (→ `dist/`), then `build-zip` (→ `dist.zip`, an archive of the built site; needs the `zip` command). Works offline. |
 | `npm run typecheck` | Type-check the JSDoc annotations with `tsc` (no emit; types live in `src/types.js`). |
 | `npm run lint` | ESLint (typescript-eslint, sonarjs): size, complexity and parameter limits, no magic numbers, no bare option words. See `CLAUDE.md`. |
-| `npm test` | Typecheck, lint, build, then run unit and page tests (`node --test`). |
+| `npm test` | Typecheck, lint, layer rules (`deps`), unused code (`knip`), build, then unit and page tests (`node --test`). |
+| `npm run e2e` | Browser check of the chart page with Chrome (run `npm run build` first). |
 | `npm run serve` | Preview `dist/` at http://localhost:8080 (redirects `/` to `/kanji-charts/`) |
 | `npm run measure-sheets` | Re-measure kanji per printed sheet with headless Chrome (needs `npm run build` first; `CHROME=...` if not `google-chrome`). Writes `src/assets/sheets.js`. Re-run after changing the print CSS. |
 | `npm run fetch-data` | Re-download the pinned raw data into `data/raw/` (needs network). |
@@ -23,10 +24,10 @@ No framework, no backend, no runtime dependencies. Node.js 20+.
 ```
 data/raw/        pinned source files (see SOURCES.md): KANJIDIC2 data + the official grade table
 data/lists/      generated list JSON, one per list (CC BY-SA)
-data/intros.json hand-written intro per list page
-scripts/         fetch-data, build-data, build-pages, serve
+data/intros.json intro text per list page
+scripts/         fetch-data, build-data, build-pages, build-zip, serve, e2e, measure-sheets
 src/lists.js     the list definitions
-src/templates/   layout, list, home, about, privacy
+src/templates/   layout, list, home, about
 src/assets/      chart.js (rendering + options), chart-page.js (the browser page), styles.css, favicon  (copied to dist/kanji-charts/)
 dist/kanji-charts/  build output (not committed); the site is nested under its URL path
 ```
@@ -51,31 +52,27 @@ The grid is always 4 kanji per row, kanji about 55% of the cell width capped at 
 2. Add an intro (100–200 words, written by hand) to `data/intros.json`.
 3. `npm run build`.
 
-## Configuration
+## Deployment
 
+The site is published on GitHub Pages by `.github/workflows/test.yml`: every push to `main` runs `npm test` and, if it
+passes, builds and deploys `dist/printable-kanji-charts/`.
 
-## Part of nicolasplaintools.com
+The address is set at build time with two environment variables (defaults in `site.config.js`):
 
-This tool is served at `https://nicolasplaintools.com/kanji-charts/`. The main site (repo `nicolasplaintools`,
-the "hub") owns `robots.txt` and `ads.txt`, and proxies
-`/kanji-charts/*` to this project's Cloudflare Pages deployment. Here:
+| Variable | Set by the workflow | Default |
+| --- | --- | --- |
+| `SITE_ORIGIN` | `https://nicolasplaintools.github.io` | `https://nicolasplaintools.com` |
+| `BASE_PATH` | `/printable-kanji-charts` | `/kanji-charts` |
 
-- Everything is built under `dist/kanji-charts/` (`BASE_PATH`, default `/kanji-charts`), so the proxy forwards paths unchanged.
-- `SITE_ORIGIN` (default `https://nicolasplaintools.com`) and `BASE_PATH` can be overridden at build time,
-  e.g. `SITE_ORIGIN=https://x.pages.dev BASE_PATH= npm run build` for a standalone preview at the root.
-- The pages do not link to the hub. The sitemap is `/kanji-charts/sitemap.xml`; the hub's `robots.txt` lists it.
-- The theme is stored under `npt-theme`, shared by every tool on the domain.
-- Deploy: upload `dist.zip` to this project's Cloudflare Pages (or connect the repo with build command `npm run build`, output `dist`).
+The output goes to `dist<BASE_PATH>/`. A local `npm run build` uses the defaults; `BASE_PATH=` builds for the root.
+To serve the site from another address, change the two variables in the workflow.
 
 ## Data and licences
 
 Kanji data: KANJIDIC2 © EDRDG, CC BY-SA (https://www.edrdg.org/edrdg/licence.html), via
 [kanji-data](https://github.com/davidluzgouveia/kanji-data). Derived `data/lists/*.json` are shared under CC BY-SA.
 
-## Before launch (owner)
+## Open item
 
-- [ ] Confirm the licence of the Jonathan Waller JLPT lists; if it forbids commercial use, drop the JLPT lists from `src/lists.js`.
-- [ ] Set - [ ] Spot-check the grade 1 order against the official table.
-- [ ] Review the intros in `data/intros.json` (drafted by Claude; the spec asks for hand-written text).
-- [ ] Manual checks: Save as PDF in Chrome and Safari on A4 and Letter, 360 px / keyboard-only pass, spot-check 20 kanji on jisho.org.
-- [ ] Run Lighthouse on the N5 and Jōyō pages; validate the HTML.
+- Confirm the licence of the Jonathan Waller JLPT lists. If its terms do not allow this use, drop the JLPT lists from
+  `src/lists.js`.
