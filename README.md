@@ -4,6 +4,8 @@ Static website where learners generate printable kanji charts in the browser and
 (browser print dialog). Lists: JLPT N5–N1, the 2,136 Jōyō kanji, school grades 1–6.
 No framework, no backend, no runtime dependencies. Node.js 20+.
 
+**Live:** https://nicolasplaintools.github.io/printable-kanji-charts/ (published by GitHub Actions on every push to `main`).
+
 ## Commands
 
 | Command | What it does |
