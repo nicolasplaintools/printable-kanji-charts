@@ -1,0 +1,36 @@
+{
+  "name": "printable-kanji-charts",
+  "version": "1.0.0",
+  "description": "Static site that generates printable kanji charts (JLPT N5-N1, Jōyō, school grades 1-6).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch-data": "node scripts/fetch-data.js",
+    "build-data": "node scripts/build-data.js",
+    "build-pages": "node scripts/build-pages.js",
+    "build-zip": "node scripts/build-zip.js",
+    "build": "npm run build-data && npm run build-pages && npm run build-zip",
+    "serve": "node scripts/serve.js",
+    "measure-sheets": "node scripts/measure-sheets.js",
+    "test": "npm run typecheck && npm run lint && npm run deps && npm run knip && npm run build && node --test tests/",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "deps": "depcruise src scripts --config .dependency-cruiser.cjs",
+    "knip": "knip",
+    "e2e": "node scripts/e2e.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^20.19.43",
+    "dependency-cruiser": "^17.4.3",
+    "eslint": "^10.15.0",
+    "eslint-plugin-sonarjs": "^4.2.2",
+    "knip": "^5.88.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
+  }
+}
