@@ -18,9 +18,6 @@ export function aboutPage(meta) {
 
   <h2>Reusing the data</h2>
   <p>The charts and the list files derived from the KANJIDIC2 data are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Download them from the <a href="${u('/data/')}">data page</a>.</p>
-
-  <h2>Contact</h2>
-  <p>See the <a href="/contact/">contact page</a>. This tool is part of <a href="/">Nicola's plain tools</a>.</p>
 </main>`;
   return layout({
     path: '/about/',

@@ -60,6 +60,6 @@ await write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${paths.map((p) => `  <url><loc>${site.url}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
-// robots.txt, privacy and contact pages live on the main site (the hub), which lists this sitemap.
+// robots.txt lives on the main site, which lists this sitemap.
 
 console.log(`Built ${paths.length} pages into dist${site.base}/ (${site.url})`);

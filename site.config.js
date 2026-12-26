@@ -9,7 +9,6 @@ const base = rawBase === '' || rawBase === '/' ? '' : `/${rawBase.split('/').fil
 
 export const site = {
   name: 'Printable Kanji Charts',
-  hubName: "Nicola's plain tools",
   origin,
   base,
   /** Absolute URL of this tool's home page, without a trailing slash. */

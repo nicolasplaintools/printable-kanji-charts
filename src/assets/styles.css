@@ -71,7 +71,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--s1) var(--s3); flex-wrap: wrap; min-height: 56px; padding-top: var(--s1); padding-bottom: var(--s1); }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
-.brand { color: var(--muted); }
 .tool { font-weight: 700; }
 .crumbs a:hover { text-decoration: underline; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); }

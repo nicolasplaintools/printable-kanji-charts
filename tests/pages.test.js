@@ -133,21 +133,17 @@ test('print controls: part select + go-to link on long lists only', () => {
   assert.match(page('/joyo-kanji-chart/'), /<label class="print-part">Print<select name="part"/);
 });
 
-test('internal links stay inside the tool path, or point to the hub (/, /privacy/, /contact/)', () => {
-  const hub = new Set(['/', '/privacy/', '/contact/']);
+test('internal links stay inside the tool path', () => {
   for (const p of paths) {
     for (const [, url] of page(p).matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-      const ok = url.startsWith(`${site.base}/`) || hub.has(url);
-      assert.ok(ok, `${p}: link ${url} is outside ${site.base}/`);
+      assert.ok(url.startsWith(`${site.base}/`), `${p}: link ${url} is outside ${site.base}/`);
     }
   }
 });
 
-test('header links to the hub and shows the tool name; footer links to hub privacy and contact', () => {
+test('the header shows the tool name', () => {
   const h = page('/jlpt-n5-kanji-chart/');
-  assert.match(h, /<a class="brand" href="\/">Nicola's plain tools<\/a>/);
   assert.match(h, new RegExp(`<a class="tool" href="${site.base}/">Kanji Charts</a>`));
-  assert.match(h, /<a href="\/privacy\/">Privacy<\/a> · <a href="\/contact\/">Contact<\/a>/);
 });
 
 test('the data fetch uses the tool path', () => {

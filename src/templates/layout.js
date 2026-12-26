@@ -82,7 +82,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <div class="crumbs"><a class="brand" href="/">${esc(site.hubName)}</a><span aria-hidden="true">›</span><a class="tool" href="${u('/')}">Kanji Charts</a></div>
+    <div class="crumbs"><a class="tool" href="${u('/')}">Kanji Charts</a></div>
     <nav aria-label="Main">${links} <a href="${u('/#grades')}">Grades</a> ${about}
       ${themeButton('theme-toggle')}</nav>
   </div>
@@ -90,7 +90,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 ${body}
 <footer class="site-footer">
   <div class="wrap">
-    <p>${esc(CREDIT)} <a href="${LICENCE_URL}">EDRDG licence</a> · <a href="${u('/about/')}">About &amp; data sources</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a></p>
+    <p>${esc(CREDIT)} <a href="${LICENCE_URL}">EDRDG licence</a> · <a href="${u('/about/')}">About &amp; data sources</a></p>
   </div>
 </footer>
 </body>

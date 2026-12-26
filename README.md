@@ -55,13 +55,13 @@ The grid is always 4 kanji per row, kanji about 55% of the cell width capped at 
 ## Part of nicolasplaintools.com
 
 This tool is served at `https://nicolasplaintools.com/kanji-charts/`. The main site (repo `nicolasplaintools`,
-the "hub") owns the home page, about/profile, contact, privacy, `robots.txt` and `ads.txt`, and proxies
+the "hub") owns `robots.txt` and `ads.txt`, and proxies
 `/kanji-charts/*` to this project's Cloudflare Pages deployment. Here:
 
 - Everything is built under `dist/kanji-charts/` (`BASE_PATH`, default `/kanji-charts`), so the proxy forwards paths unchanged.
 - `SITE_ORIGIN` (default `https://nicolasplaintools.com`) and `BASE_PATH` can be overridden at build time,
   e.g. `SITE_ORIGIN=https://x.pages.dev BASE_PATH= npm run build` for a standalone preview at the root.
-- Links to `/`, `/privacy/` and `/contact/` point to the hub. The sitemap is `/kanji-charts/sitemap.xml`; the hub's `robots.txt` lists it.
+- The pages do not link to the hub. The sitemap is `/kanji-charts/sitemap.xml`; the hub's `robots.txt` lists it.
 - The theme is stored under `npt-theme`, shared by every tool on the domain.
 - Deploy: upload `dist.zip` to this project's Cloudflare Pages (or connect the repo with build command `npm run build`, output `dist`).
 
