@@ -4,10 +4,11 @@
 - `npm test` runs the typecheck (`tsc` on the JSDoc types), `npm run lint` (must have 0 errors and no warnings),
   `npm run deps` (layer rules), `npm run knip` (unused exports, files and dependencies), the build and the unit and
   page tests. Run `npm run knip` after removing or moving code.
+- GitHub Actions (`.github/workflows/test.yml`) runs `npm test` on Node 22 on every push and pull request.
 - The browser page (`src/assets/chart-page.js`): after changing it run `npm run build && npm run e2e`. The runner serves
   `dist/` and does NOT rebuild, so a stale build tests old code. `npm run e2e -- text` runs only the cases whose name
   contains `text`. It needs Chrome (`CHROME_PATH`, default `/usr/bin/google-chrome`), so it is not part of `npm test` or
-  the pipeline. Also look at a list page by hand (`npm run serve`), e.g. `?layout=table&fields=r,m&part=2`.
+  the GitHub Actions workflow. Also look at a list page by hand (`npm run serve`), e.g. `?layout=table&fields=r,m&part=2`.
 
 ## Structure
 - Plain JavaScript with JSDoc types, no framework, no runtime dependencies. Types live in `src/types.js`.
